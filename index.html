@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip Uploader</title>
+<meta name="description" content="Clip Uploader: a personal tool that uploads and schedules the owner's own gaming clips on the owner's YouTube channels.">
+<style>
+  :root { --bg:#f7f7f8; --card:#ffffff; --ink:#17181c; --muted:#5d6470; --line:#e3e5ea; --accent:#4f46e5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1115; --card:#171a21; --ink:#e8eaef; --muted:#9aa3b2; --line:#2a2f3a; --accent:#8b93ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:28px; }
+  .logo { width:48px; height:48px; border-radius:12px; background:linear-gradient(#6366f1,#4338ca); display:grid; place-items:center; }
+  .logo svg { width:26px; height:26px; }
+  h1 { font-size:28px; margin:0; }
+  .sub { color:var(--muted); margin:2px 0 0; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
+  h2 { font-size:18px; margin:0 0 8px; }
+  ul { padding-left:20px; margin:8px 0; }
+  code { background:rgba(127,127,127,.15); padding:1px 6px; border-radius:6px; font-size:14px; }
+  a { color:var(--accent); }
+  footer { color:var(--muted); font-size:14px; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 16V4M6 10l6-6 6 6M5 20h14"/></svg>
+    </div>
+    <div>
+      <h1>Clip Uploader</h1>
+      <p class="sub">A personal tool for posting short gaming clips to my own YouTube channels.</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>What it is</h2>
+    <p>Clip Uploader is a small desktop app that runs only on its owner's computer. It takes short gaming clips that
+      the owner has made and approved, uploads them to the owner's own YouTube channels
+      (<a href="https://www.youtube.com/@boiesplay">Boies Play</a> and
+      <a href="https://www.youtube.com/@duloclips">DuloClips</a>), and sets the time each one goes public.</p>
+    <p>It is not a public service: there is no sign-up, and nobody other than the channel owner uses it.</p>
+  </section>
+
+  <section>
+    <h2>How it uses Google sign-in</h2>
+    <p>The owner signs in with Google once per channel. The app asks for these YouTube permissions:</p>
+    <ul>
+      <li><code>youtube.upload</code>: upload the owner's clips to the owner's channel.</li>
+      <li><code>youtube.readonly</code>: read which channel is signed in, so each clip goes to the right one.</li>
+      <li><code>youtube</code>: change the publish time of the owner's own videos that are still scheduled.</li>
+    </ul>
+    <p>Sign-in tokens stay on the owner's computer, encrypted, and are never sent anywhere except to Google's
+      YouTube API. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+  </section>
+
+  <footer>
+    <a href="privacy.html">Privacy policy</a> ·
+    Contact: <a href="https://github.com/Lokeshgill123">github.com/Lokeshgill123</a>
+  </footer>
+</main>
+</body>
+</html>
